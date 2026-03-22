@@ -725,6 +725,186 @@
     }
 
     /* ========================================
+       Podcast Player
+       ======================================== */
+
+    #podcast .container {
+      max-width: 700px;
+    }
+
+    #podcast h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .podcast-player {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .podcast-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .play-btn {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--accent1);
+      transition: transform 0.15s ease;
+    }
+
+    .play-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--gradient);
+      z-index: -1;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .play-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--accent1);
+    }
+
+    .play-btn .icon-pause { display: none; }
+    .play-btn.playing .icon-play { display: none; }
+    .play-btn.playing .icon-pause { display: block; }
+
+    .podcast-waveform {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .podcast-waveform .bar {
+      flex: 1;
+      border-radius: 2px;
+      background: var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .podcast-waveform .bar.active {
+      background: var(--accent1);
+    }
+
+    .podcast-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .podcast-progress {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .podcast-progress::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent1);
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 2px var(--accent1);
+      cursor: pointer;
+    }
+
+    .podcast-progress::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent1);
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 2px var(--accent1);
+      cursor: pointer;
+    }
+
+    .podcast-progress::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .podcast-progress::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+
+    .podcast-time {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text2);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .podcast-credit {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text2);
+      opacity: 0.7;
+    }
+
+    .podcast-fallback {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text2);
+      padding: 2rem;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+    }
+
+    @media (max-width: 480px) {
+      .podcast-player {
+        padding: 1.25rem;
+      }
+
+      .play-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .podcast-waveform {
+        height: 32px;
+      }
+    }
+
+    /* ========================================
        Reduced Motion
        ======================================== */
 
@@ -883,8 +1063,30 @@
     </div>
   </section>
 
-  <section id="podcast">
-    <!-- Content: Task 6 -->
+  <section id="podcast" role="region" aria-label="Podcast player">
+    <div class="container">
+      <h2 data-i18n="podcast_title">Listen to the Summary</h2>
+
+      <div class="podcast-player" id="podcast-player">
+        <div class="podcast-controls">
+          <button class="play-btn" id="play-btn" aria-label="Play podcast">
+            <svg class="icon-play" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+          </button>
+          <div class="podcast-waveform" aria-hidden="true" id="podcast-waveform"></div>
+        </div>
+
+        <div class="podcast-progress-row">
+          <input type="range" class="podcast-progress" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+          <span class="podcast-time" id="time-display">0:00 / 0:00</span>
+        </div>
+
+        <p class="podcast-credit" data-i18n="podcast_credit">Powered by NotebookLM</p>
+      </div>
+
+      <audio id="podcast-audio" src="podcast.mp3" preload="metadata"></audio>
+      <p class="podcast-fallback" style="display:none" data-i18n="podcast_coming_soon">Podcast coming soon</p>
+    </div>
   </section>
 
   <section id="whitepaper">
@@ -954,6 +1156,97 @@
     });
 
     // ========================================
+    // Podcast Player
+    // ========================================
+    (function() {
+      var audio = document.getElementById('podcast-audio');
+      var playBtn = document.getElementById('play-btn');
+      var progress = document.getElementById('progress');
+      var timeDisplay = document.getElementById('time-display');
+      var player = document.getElementById('podcast-player');
+      var fallback = document.querySelector('.podcast-fallback');
+      var waveformContainer = document.getElementById('podcast-waveform');
+
+      // Generate decorative waveform bars
+      var barCount = 35;
+      var heights = [];
+      for (var i = 0; i < barCount; i++) {
+        // Create a pseudo-random waveform pattern
+        var h = 20 + Math.abs(Math.sin(i * 0.7) * 60 + Math.sin(i * 1.3) * 20);
+        heights.push(Math.min(100, Math.max(15, h)));
+      }
+      heights.forEach(function(h) {
+        var bar = document.createElement('div');
+        bar.className = 'bar';
+        bar.style.height = h + '%';
+        waveformContainer.appendChild(bar);
+      });
+
+      function formatTime(s) {
+        if (isNaN(s) || !isFinite(s)) return '0:00';
+        var m = Math.floor(s / 60);
+        var sec = Math.floor(s % 60);
+        return m + ':' + (sec < 10 ? '0' : '') + sec;
+      }
+
+      function updateWaveformBars() {
+        if (!audio.duration) return;
+        var pct = audio.currentTime / audio.duration;
+        var bars = waveformContainer.querySelectorAll('.bar');
+        var activeCount = Math.floor(pct * bars.length);
+        for (var i = 0; i < bars.length; i++) {
+          if (i < activeCount) {
+            bars[i].classList.add('active');
+          } else {
+            bars[i].classList.remove('active');
+          }
+        }
+      }
+
+      playBtn.addEventListener('click', function() {
+        if (audio.paused) {
+          audio.play();
+          playBtn.classList.add('playing');
+          playBtn.setAttribute('aria-label', 'Pause podcast');
+        } else {
+          audio.pause();
+          playBtn.classList.remove('playing');
+          playBtn.setAttribute('aria-label', 'Play podcast');
+        }
+      });
+
+      audio.addEventListener('timeupdate', function() {
+        if (audio.duration) {
+          var pct = (audio.currentTime / audio.duration) * 100;
+          progress.value = pct;
+          progress.style.background = 'linear-gradient(to right, var(--accent1) ' + pct + '%, var(--border) ' + pct + '%)';
+          timeDisplay.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+          updateWaveformBars();
+        }
+      });
+
+      progress.addEventListener('input', function() {
+        if (audio.duration) {
+          audio.currentTime = (progress.value / 100) * audio.duration;
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', function() {
+        timeDisplay.textContent = '0:00 / ' + formatTime(audio.duration);
+      });
+
+      audio.addEventListener('ended', function() {
+        playBtn.classList.remove('playing');
+        playBtn.setAttribute('aria-label', 'Play podcast');
+      });
+
+      audio.addEventListener('error', function() {
+        player.style.display = 'none';
+        fallback.style.display = 'block';
+      });
+    })();
+
+    // ========================================
     // i18n Foundation
     // ========================================
     (function() {
@@ -988,7 +1281,10 @@
           layer3_name: 'Proof of Identity',
           layer3_desc: 'Body photo weight/height correlation',
           layer4_name: 'Proof of Presence',
-          layer4_desc: 'Video tracking + wrist detection'
+          layer4_desc: 'Video tracking + wrist detection',
+          podcast_title: 'Listen to the Summary',
+          podcast_credit: 'Powered by NotebookLM',
+          podcast_coming_soon: 'Podcast coming soon'
         },
         es: {
           nav_whitepaper: 'Whitepaper',
@@ -1020,6 +1316,9 @@
           layer3_name: 'Prueba de Identidad',
           layer3_desc: 'Correlaci\u00f3n de foto corporal peso/altura',
           layer4_name: 'Prueba de Presencia',
+          podcast_title: 'Escucha el Resumen',
+          podcast_credit: 'Desarrollado con NotebookLM',
+          podcast_coming_soon: 'Podcast pr\u00f3ximamente',
           layer4_desc: 'Seguimiento de video + detecci\u00f3n de mu\u00f1eca'
         }
       };
