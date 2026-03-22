@@ -446,6 +446,12 @@
       border-color: var(--accent1);
     }
 
+    .github-icon {
+      margin-right: 6px;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
     .hero-stats {
       display: flex;
       gap: 2.5rem;
@@ -725,6 +731,542 @@
     }
 
     /* ========================================
+       Tech Deep Dive Section
+       ======================================== */
+
+    #tech-deep h2 {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tech-block {
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+    }
+
+    .tech-block h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent1);
+    }
+
+    .tech-lead {
+      font-size: 0.95rem;
+      color: var(--text2);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .tech-specs {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .tech-specs li {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.5;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .tech-specs li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent1);
+    }
+
+    .tech-specs li strong {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========================================
+       Tech Diagrams
+       ======================================== */
+
+    .tech-diagram {
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .tech-diagram h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent1);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* Flow Diagram (horizontal) */
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 0.5rem 0;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      min-width: 90px;
+      text-align: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .flow-node:hover {
+      border-color: var(--accent1);
+    }
+
+    .flow-node--start { border-color: var(--accent1); }
+    .flow-node--end { border-color: var(--accent1); background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(192,57,43,0.08)); }
+
+    .flow-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .flow-node span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .flow-node small {
+      font-weight: 400;
+      color: var(--text2);
+      font-size: 0.65rem;
+    }
+
+    .flow-arrow {
+      color: var(--accent1);
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 0 0.4rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .flow-diagram {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .flow-arrow {
+        display: none;
+      }
+      .flow-node {
+        flex: 1 1 calc(33% - 0.5rem);
+        min-width: 80px;
+      }
+    }
+
+    /* Payload Diagram */
+    .payload-diagram {
+      margin: 1rem 0 1.25rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .payload-header {
+      background: #0a0a0a;
+      color: #fafafa;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 0.4rem 0.75rem;
+      text-align: center;
+    }
+
+    .payload-fields {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .payload-field {
+      background: var(--bg);
+      padding: 0.5rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .payload-field span {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      text-align: center;
+    }
+
+    .payload-field small {
+      font-size: 0.6rem;
+      color: var(--accent1);
+      font-weight: 700;
+    }
+
+    .payload-field--sig {
+      background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(192,57,43,0.1));
+    }
+
+    @media (max-width: 480px) {
+      .payload-fields {
+        flex-wrap: wrap;
+      }
+      .payload-field {
+        flex: 1 1 30% !important;
+      }
+    }
+
+    /* AI Pipeline Diagram */
+    .ai-pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .ai-pipe-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-pipe-input, .ai-pipe-output {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      text-align: center;
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    .ai-pipe-input small {
+      font-weight: 400;
+      color: var(--text2);
+      font-size: 0.6rem;
+    }
+
+    .ai-pipe-model {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--gradient);
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      text-align: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ai-pipe-arrow {
+      color: var(--accent1);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Chain Diagram */
+    .chain-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .chain-col {
+      flex: 1;
+    }
+
+    .chain-box {
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-align: center;
+    }
+
+    .chain-box strong {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .chain-box small {
+      font-size: 0.7rem;
+      color: var(--text2);
+    }
+
+    .chain-box--solana {
+      background: linear-gradient(135deg, rgba(153,69,255,0.1), rgba(20,241,149,0.1));
+      border: 1px solid rgba(153,69,255,0.3);
+    }
+
+    .chain-box--world {
+      background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(192,57,43,0.1));
+      border: 1px solid rgba(245,166,35,0.3);
+    }
+
+    .chain-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--accent1);
+      background: rgba(245,166,35,0.1);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .chain-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .chain-bridge span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .chain-bridge-line {
+      width: 2px;
+      height: 12px;
+      background: var(--border);
+    }
+
+    /* Privacy Diagram */
+    .privacy-diagram {
+      margin: 1rem 0 1.25rem;
+    }
+
+    .privacy-layer {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .privacy-shield {
+      flex-shrink: 0;
+      padding-top: 0.25rem;
+    }
+
+    .privacy-layers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .privacy-row {
+      font-size: 0.75rem;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .privacy-badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .privacy-badge--green {
+      background: rgba(39,174,96,0.15);
+      color: #27ae60;
+    }
+
+    .privacy-badge--orange {
+      background: rgba(245,166,35,0.15);
+      color: var(--accent1);
+    }
+
+    .privacy-badge--red {
+      background: rgba(192,57,43,0.15);
+      color: var(--accent4);
+    }
+
+    /* Fraud Detection Flow */
+    .fraud-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .fraud-step {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .fraud-step-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .fraud-code {
+      background: #0a0a0a;
+      color: #ccc;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.75rem;
+      line-height: 1.7;
+    }
+
+    .code-key {
+      color: var(--accent1);
+    }
+
+    .fraud-arrow {
+      color: var(--accent1);
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 0.5rem 0;
+    }
+
+    .fraud-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .fraud-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+
+    .fraud-check-icon {
+      font-size: 1rem;
+      color: #27ae60;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .fraud-check strong {
+      font-size: 0.8rem;
+      display: block;
+      color: var(--text);
+    }
+
+    .fraud-check small {
+      font-size: 0.7rem;
+      color: var(--text2);
+    }
+
+    .fraud-results {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .fraud-result {
+      flex: 1;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .fraud-result span {
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    .fraud-result--valid {
+      background: rgba(39,174,96,0.1);
+      border: 1px solid rgba(39,174,96,0.3);
+      color: #27ae60;
+    }
+
+    .fraud-result--invalid {
+      background: rgba(192,57,43,0.1);
+      border: 1px solid rgba(192,57,43,0.3);
+      color: var(--accent4);
+    }
+
+    @media (max-width: 768px) {
+      .fraud-checks {
+        grid-template-columns: 1fr;
+      }
+      .fraud-results {
+        flex-direction: column;
+      }
+    }
+
+    /* ========================================
        Podcast Player
        ======================================== */
 
@@ -871,6 +1413,25 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .speed-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent1);
+      background: var(--bg);
+      border: 1.5px solid var(--accent1);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      min-width: 40px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .speed-btn:hover {
+      background: var(--accent1);
+      color: #fff;
+    }
+
     .podcast-credit {
       text-align: center;
       font-size: 0.75rem;
@@ -887,6 +1448,39 @@
       border-radius: 16px;
       box-shadow: var(--card-shadow);
       border: var(--card-border);
+    }
+
+    /* Video Section */
+    #video {
+      padding: 4rem 0;
+    }
+
+    #video h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .video-subtitle {
+      text-align: center;
+      color: var(--text2);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .video-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
     }
 
     @media (max-width: 480px) {
@@ -908,6 +1502,378 @@
        Reduced Motion
        ======================================== */
 
+    /* ========================================
+       Section Labels
+       ======================================== */
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--accent1);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text2);
+      margin: 0 auto 3rem;
+      font-size: 1.05rem;
+      max-width: 55ch;
+    }
+
+    /* ========================================
+       Whitepaper Section
+       ======================================== */
+
+    #whitepaper h2 {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .wp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 2.5rem;
+    }
+
+    .wp-card {
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .wp-card-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      opacity: 0.6;
+    }
+
+    .wp-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .wp-card-desc {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .wp-cta-row {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .wp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========================================
+       Tokenomics Section
+       ======================================== */
+
+    #tokenomics h2 {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .token-bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .token-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .token-bar::after {
+      content: '';
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bar-color);
+      width: var(--pct);
+      min-width: 20px;
+      order: -1;
+      flex-shrink: 0;
+    }
+
+    .token-bar-label {
+      font-size: 0.85rem;
+      color: var(--text2);
+      white-space: nowrap;
+      min-width: 140px;
+      order: -2;
+    }
+
+    .token-bar-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .token-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .token-highlight {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .token-highlight-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .token-highlight h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .token-highlight p {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .token-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========================================
+       Roadmap Section
+       ======================================== */
+
+    #roadmap h2 {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .roadmap-timeline {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    .roadmap-timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .roadmap-item {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .roadmap-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .roadmap-dot {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gradient);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent1);
+      z-index: 1;
+    }
+
+    .roadmap-content {
+      padding-left: 0.5rem;
+    }
+
+    .roadmap-phase {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent1);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .roadmap-content h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0.25rem 0;
+    }
+
+    .roadmap-content p {
+      font-size: 0.9rem;
+      color: var(--text2);
+    }
+
+    /* ========================================
+       CTA Section
+       ======================================== */
+
+    .cta-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient);
+    }
+
+    .cta-box h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box > p {
+      margin: 0 auto 2rem;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .cta-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .cta-social-label {
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .cta-social a {
+      color: var(--accent1);
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .cta-social a:hover {
+      opacity: 0.7;
+    }
+
+    /* ========================================
+       Footer
+       ======================================== */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--text2);
+      margin-top: 0.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text2);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-copy p {
+      font-size: 0.8rem;
+      color: var(--text2);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -925,6 +1891,7 @@
       <a href="#" class="nav-logo">PROOF OF EFFORT</a>
       <ul class="nav-links">
         <li><a href="#whitepaper" data-i18n="nav_whitepaper">Whitepaper</a></li>
+        <li><a href="#tokenomics" data-i18n="nav_tokenomics">Tokenomics</a></li>
         <li><a href="#podcast" data-i18n="nav_podcast">Podcast</a></li>
         <li><a href="#cta" data-i18n="nav_contact">Contact</a></li>
       </ul>
@@ -964,11 +1931,11 @@
       <div class="hero-text">
         <span class="hero-tag" data-i18n="hero_tag">HARDWARE-ATTESTED PROTOCOL</span>
         <h1><span data-i18n="hero_title_1">Proof of</span> <span class="gradient-text" data-i18n="hero_title_2">Effort</span></h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">World ID + Apple Watch biometrics for anti-cheat fitness verification at scale</p>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Imagine a fitness competition with 1 million+ participants where no one can cheat &mdash; no cameras, no expensive TV sets, no referees. Just your Apple Watch and cryptographic proof.</p>
         <div class="hero-ctas">
-          <a href="#whitepaper" class="btn btn-primary" data-i18n="hero_cta_whitepaper">Read Whitepaper</a>
-          <a href="/pruebadeesfuerzo/proof-of-effort-whitepaper.pdf" class="btn btn-outline" data-i18n="hero_cta_pdf">Download PDF</a>
-          <a href="#podcast" class="btn btn-outline" data-i18n="hero_cta_listen">&#127911; Listen</a>
+          <a href="#podcast" class="btn btn-primary"><span data-i18n="hero_cta_listen">&#127911; Listen to the Project</span></a>
+          <a href="proof-of-effort-whitepaper.pdf" download="Proof of Effort - Whitepaper.pdf" class="btn btn-outline"><span data-i18n="hero_cta_pdf">Download Whitepaper</span></a>
+          <a href="https://github.com/Leonidasx8/proofofeffort" target="_blank" rel="noopener" class="btn btn-outline btn-github"><svg class="github-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span data-i18n="hero_cta_github">View on GitHub</span></a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -1038,26 +2005,256 @@
   <section id="layers">
     <div class="container">
       <h2 data-i18n="layers_title">Four Layers of Trust</h2>
+      <p class="section-subtitle" data-i18n="layers_subtitle">Cross-validated verification where no layer can be compromised without detection by the others</p>
       <div class="layers-grid">
         <div class="layer-card layer-card--humanity">
           <span class="layer-card-icon">&#127760;</span>
           <h3 class="layer-card-name" data-i18n="layer1_name">Proof of Humanity</h3>
-          <p class="layer-card-desc" data-i18n="layer1_desc">World ID ZK verification</p>
+          <p class="layer-card-desc" data-i18n="layer1_desc">World ID ZK-proofs ensure each account maps to a unique human, eliminating Sybil attacks and bot farms</p>
         </div>
         <div class="layer-card layer-card--life">
           <span class="layer-card-icon">&#8986;</span>
           <h3 class="layer-card-name" data-i18n="layer2_name">Proof of Life</h3>
-          <p class="layer-card-desc" data-i18n="layer2_desc">Secure Enclave biometric attestation</p>
+          <p class="layer-card-desc" data-i18n="layer2_desc">Apple Watch sensors validate real-time physiological data (HR, HRV) from a biological body</p>
         </div>
         <div class="layer-card layer-card--identity">
           <span class="layer-card-icon">&#128248;</span>
           <h3 class="layer-card-name" data-i18n="layer3_name">Proof of Identity</h3>
-          <p class="layer-card-desc" data-i18n="layer3_desc">Body photo weight/height correlation</p>
+          <p class="layer-card-desc" data-i18n="layer3_desc">Computer vision correlates silhouette and body proportions to confirm the registered user is exercising</p>
         </div>
         <div class="layer-card layer-card--presence">
           <span class="layer-card-icon">&#127909;</span>
           <h3 class="layer-card-name" data-i18n="layer4_name">Proof of Presence</h3>
-          <p class="layer-card-desc" data-i18n="layer4_desc">Video tracking + wrist detection</p>
+          <p class="layer-card-desc" data-i18n="layer4_desc">Timestamp sync across Apple Watch, iPhone video, and backend prevents pre-recorded or injected data</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech-deep">
+    <div class="container">
+      <div class="section-label" data-i18n="tech_label">TECHNICAL DEEP DIVE</div>
+      <h2 data-i18n="tech_title">Under the Hood</h2>
+
+      <!-- Diagram 1: Verification Flow (full width) -->
+      <div class="tech-diagram">
+        <h3 data-i18n="tech_flow_title">Workout Verification Flow</h3>
+        <div class="flow-diagram">
+          <div class="flow-node flow-node--start">
+            <div class="flow-icon">&#9201;</div>
+            <span>Workout Start</span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node flow-node--layer1">
+            <div class="flow-icon">&#127760;</div>
+            <span>World ID<br><small>ZK-Proof</small></span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node flow-node--layer2">
+            <div class="flow-icon">&#8986;</div>
+            <span>Biometrics<br><small>HR + HRV</small></span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node flow-node--layer3">
+            <div class="flow-icon">&#128274;</div>
+            <span>Secure Enclave<br><small>ECDSA Sign</small></span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node flow-node--layer4">
+            <div class="flow-icon">&#128225;</div>
+            <span>Proof Epoch<br><small>256 bytes</small></span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node flow-node--end">
+            <div class="flow-icon">&#9745;</div>
+            <span>On-Chain<br><small>$EFFORT</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <!-- Block 1: Proof Epochs with payload diagram -->
+        <div class="tech-block">
+          <h3 data-i18n="tech_epoch_title">Proof Epochs</h3>
+          <p class="tech-lead" data-i18n="tech_epoch_lead">The minimum unit of trust: a 256-byte data packet generated every 60 seconds during a workout.</p>
+
+          <div class="payload-diagram">
+            <div class="payload-header">256-BYTE PROOF EPOCH</div>
+            <div class="payload-fields">
+              <div class="payload-field" style="flex:2.5"><span>biometric_hash</span><small>64B</small></div>
+              <div class="payload-field" style="flex:2"><span>accel_fft</span><small>48B</small></div>
+              <div class="payload-field" style="flex:1.5"><span>geo_hash</span><small>32B</small></div>
+              <div class="payload-field" style="flex:1"><span>timestamp</span><small>8B</small></div>
+              <div class="payload-field" style="flex:0.5"><span>seq</span><small>4B</small></div>
+              <div class="payload-field payload-field--sig" style="flex:3"><span>ECDSA-P256 signature</span><small>64B</small></div>
+            </div>
+          </div>
+
+          <ul class="tech-specs">
+            <li><strong data-i18n="tech_epoch_s1_label">Secure Enclave</strong> <span data-i18n="tech_epoch_s1_desc">&mdash; Private keys generated inside Apple Watch's isolated coprocessor. The key never leaves the hardware.</span></li>
+            <li><strong data-i18n="tech_epoch_s2_label">ECDSA-P256</strong> <span data-i18n="tech_epoch_s2_desc">&mdash; Each epoch is signed with ECDSA-P256. Backend verifies with the registered public key.</span></li>
+            <li><strong data-i18n="tech_epoch_s3_label">256-byte payload</strong> <span data-i18n="tech_epoch_s3_desc">&mdash; Biometric hash, accelerometer FFT vector, geolocation, timestamp, monotonic sequence number (replay-attack proof).</span></li>
+          </ul>
+        </div>
+
+        <!-- Block 2: On-Device AI with pipeline diagram -->
+        <div class="tech-block">
+          <h3 data-i18n="tech_ai_title">On-Device AI</h3>
+          <p class="tech-lead" data-i18n="tech_ai_lead">Privacy-first edge computing. All heavy processing runs on the user's device.</p>
+
+          <div class="ai-pipeline">
+            <div class="ai-pipe-row">
+              <div class="ai-pipe-input">Accelerometer<br><small>100Hz</small></div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-model">ResNet</div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-output">Gait Fingerprint</div>
+            </div>
+            <div class="ai-pipe-row">
+              <div class="ai-pipe-input">Camera<br><small>iPhone</small></div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-model">YOLO-World</div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-output">Height &plusmn;3cm<br>Weight &plusmn;2kg</div>
+            </div>
+            <div class="ai-pipe-row">
+              <div class="ai-pipe-input">HR + Accel<br><small>Combined</small></div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-model">Correlation</div>
+              <div class="ai-pipe-arrow">&rarr;</div>
+              <div class="ai-pipe-output">Fraud Score</div>
+            </div>
+          </div>
+
+          <ul class="tech-specs">
+            <li><strong data-i18n="tech_ai_s1_label">Gait Analysis (ResNet)</strong> <span data-i18n="tech_ai_s1_desc">&mdash; Neural network identifies movement fingerprint via 100Hz accelerometer data.</span></li>
+            <li><strong data-i18n="tech_ai_s2_label">YOLO-World + DeepHeightWeight</strong> <span data-i18n="tech_ai_s2_desc">&mdash; iPhone neural engine runs real-time body estimation: height &plusmn;3cm, weight &plusmn;2kg.</span></li>
+            <li><strong data-i18n="tech_ai_s3_label">HR-Motion Correlation</strong> <span data-i18n="tech_ai_s3_desc">&mdash; Validates that accelerometer intensity matches heart rate response, detecting mechanical shakers.</span></li>
+          </ul>
+        </div>
+
+        <!-- Block 3: Dual-Chain with architecture diagram -->
+        <div class="tech-block">
+          <h3 data-i18n="tech_chain_title">Dual-Chain Architecture</h3>
+          <p class="tech-lead" data-i18n="tech_chain_lead">Optimized for cost, speed, and identity integrity.</p>
+
+          <div class="chain-diagram">
+            <div class="chain-col">
+              <div class="chain-box chain-box--solana">
+                <strong>Solana</strong>
+                <small>$EFFORT SPL Token</small>
+                <small>Rewards &bull; Burns &bull; DEX</small>
+                <span class="chain-tag">$0.00025/tx</span>
+              </div>
+            </div>
+            <div class="chain-bridge">
+              <div class="chain-bridge-line"></div>
+              <span>Bridge</span>
+              <div class="chain-bridge-line"></div>
+            </div>
+            <div class="chain-col">
+              <div class="chain-box chain-box--world">
+                <strong>World Chain</strong>
+                <small>Identity Layer</small>
+                <small>1 human = 1 account</small>
+                <span class="chain-tag">ZK-Proof</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="tech-specs">
+            <li><strong>Solana</strong> <span data-i18n="tech_chain_s1_desc">&mdash; Sub-second finality, $0.00025/tx. SPL token ($EFFORT) reward distribution layer.</span></li>
+            <li><strong>World Chain</strong> <span data-i18n="tech_chain_s2_desc">&mdash; Identity layer preventing multi-account operation by the same person.</span></li>
+            <li><strong data-i18n="tech_chain_s3_label">Deflationary Burns</strong> <span data-i18n="tech_chain_s3_desc">&mdash; Enterprises (insurers, pharma) buy verified data access, burning tokens per query.</span></li>
+          </ul>
+        </div>
+
+        <!-- Block 4: Privacy with shield diagram -->
+        <div class="tech-block">
+          <h3 data-i18n="tech_privacy_title">Privacy & Compliance</h3>
+          <p class="tech-lead" data-i18n="tech_privacy_lead">GDPR & HIPAA compliant by design. No raw biometric data stored on servers.</p>
+
+          <div class="privacy-diagram">
+            <div class="privacy-layer">
+              <div class="privacy-shield">
+                <svg width="40" height="44" viewBox="0 0 40 44" fill="none">
+                  <path d="M20 2L4 10v12c0 11 7 18 16 20 9-2 16-9 16-20V10L20 2z" stroke="url(#shieldGrad)" stroke-width="2" fill="none"/>
+                  <path d="M14 22l4 4 8-8" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <defs><linearGradient id="shieldGrad" x1="4" y1="2" x2="36" y2="42"><stop offset="0%" stop-color="#F5A623"/><stop offset="100%" stop-color="#C0392B"/></linearGradient></defs>
+                </svg>
+              </div>
+              <div class="privacy-layers-stack">
+                <div class="privacy-row"><span class="privacy-badge privacy-badge--green">AES-256-GCM</span> Data at rest</div>
+                <div class="privacy-row"><span class="privacy-badge privacy-badge--green">TLS 1.3</span> Data in transit</div>
+                <div class="privacy-row"><span class="privacy-badge privacy-badge--orange">ZK-Proof</span> Identity without exposure</div>
+                <div class="privacy-row"><span class="privacy-badge privacy-badge--red">No raw data</span> Hashes only on server</div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="tech-specs">
+            <li><strong>AES-256-GCM</strong> <span data-i18n="tech_privacy_s1_desc">&mdash; Data at rest encryption. Only hashes and attestation certificates stored server-side.</span></li>
+            <li><strong>TLS 1.3</strong> <span data-i18n="tech_privacy_s2_desc">&mdash; All data in transit encrypted with latest transport security standard.</span></li>
+            <li><strong data-i18n="tech_privacy_s3_label">Zero-Knowledge</strong> <span data-i18n="tech_privacy_s3_desc">&mdash; World ID proves humanity without revealing personal identity. Full privacy preservation.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Diagram 5: Fraud Detection Flow (full width) -->
+      <div class="tech-diagram" style="margin-top: 16px;">
+        <h3 data-i18n="tech_fraud_title">Fraud Detection Flow</h3>
+        <div class="fraud-flow">
+          <div class="fraud-step">
+            <div class="fraud-step-header">Proof Epoch Received</div>
+            <div class="fraud-code">
+              <div><span class="code-key">world_id_hash:</span> 0xabcd...</div>
+              <div><span class="code-key">device_pub_key:</span> 0x0123...</div>
+              <div><span class="code-key">biometric_hash:</span> 64 bytes</div>
+              <div><span class="code-key">timestamp:</span> 1700000000</div>
+              <div><span class="code-key">sequence:</span> 42</div>
+              <div><span class="code-key">signature:</span> ECDSA-P256</div>
+            </div>
+          </div>
+          <div class="fraud-arrow">&darr;</div>
+          <div class="fraud-checks">
+            <div class="fraud-check fraud-check--pass">
+              <span class="fraud-check-icon">&#10003;</span>
+              <div>
+                <strong>Signature Valid?</strong>
+                <small>Verify ECDSA against stored public key</small>
+              </div>
+            </div>
+            <div class="fraud-check fraud-check--pass">
+              <span class="fraud-check-icon">&#10003;</span>
+              <div>
+                <strong>Sequence Monotonic?</strong>
+                <small>seq[n] > seq[n-1] &mdash; prevents replay attacks</small>
+              </div>
+            </div>
+            <div class="fraud-check fraud-check--pass">
+              <span class="fraud-check-icon">&#10003;</span>
+              <div>
+                <strong>HR-Motion Correlation?</strong>
+                <small>Biometric response matches movement intensity</small>
+              </div>
+            </div>
+            <div class="fraud-check fraud-check--pass">
+              <span class="fraud-check-icon">&#10003;</span>
+              <div>
+                <strong>World ID Unique?</strong>
+                <small>No duplicate identity across accounts</small>
+              </div>
+            </div>
+          </div>
+          <div class="fraud-arrow">&darr;</div>
+          <div class="fraud-results">
+            <div class="fraud-result fraud-result--valid">
+              <span>&#10003;</span> All checks pass &rarr; <strong>$EFFORT minted</strong>
+            </div>
+            <div class="fraud-result fraud-result--invalid">
+              <span>&#10007;</span> Any check fails &rarr; <strong>Reject + Flag + Revoke key</strong>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1078,31 +2275,214 @@
 
         <div class="podcast-progress-row">
           <input type="range" class="podcast-progress" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+          <button class="speed-btn" id="speed-btn" aria-label="Playback speed">1x</button>
           <span class="podcast-time" id="time-display">0:00 / 0:00</span>
         </div>
 
         <p class="podcast-credit" data-i18n="podcast_credit">Powered by NotebookLM</p>
       </div>
 
-      <audio id="podcast-audio" src="podcast.mp3" preload="metadata"></audio>
+      <audio id="podcast-audio" src="Prueba de esfuerzo.mp3" preload="metadata"></audio>
       <p class="podcast-fallback" style="display:none" data-i18n="podcast_coming_soon">Podcast coming soon</p>
     </div>
   </section>
 
+  <section id="video">
+    <div class="container">
+      <div class="section-label" data-i18n="video_label">VISUAL EXPLAINER</div>
+      <h2 data-i18n="video_title">Watch the Explainer</h2>
+      <p class="video-subtitle" data-i18n="video_subtitle">A visual walkthrough of the Proof of Effort protocol</p>
+      <div class="video-wrapper">
+        <video id="explainer-video" controls playsinline preload="metadata" poster="">
+          <source src="Prueba_de_Esfuerzo.mp4" type="video/mp4">
+          <p data-i18n="video_fallback">Your browser does not support video playback.</p>
+        </video>
+      </div>
+    </div>
+  </section>
+
   <section id="whitepaper">
-    <!-- Content: Task 7 -->
+    <div class="container">
+      <div class="section-label" data-i18n="wp_label">TECHNICAL WHITEPAPER</div>
+      <h2 data-i18n="wp_title">Protocol Overview</h2>
+      <p class="section-subtitle" data-i18n="wp_subtitle">A deep dive into the architecture behind Proof of Effort</p>
+
+      <div class="wp-grid">
+        <div class="wp-card">
+          <div class="wp-card-number">01</div>
+          <h3 class="wp-card-title" data-i18n="wp_s1_title">The Problem</h3>
+          <p class="wp-card-desc" data-i18n="wp_s1_desc">Move-to-earn collapsed because of Sybil attacks, GPS spoofing, and Ponzi tokenomics. Beast Games spent $100M+ on physical verification. There's no scalable anti-cheat for fitness.</p>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-number">02</div>
+          <h3 class="wp-card-title" data-i18n="wp_s2_title">Architecture</h3>
+          <p class="wp-card-desc" data-i18n="wp_s2_desc">Four cryptographic layers — World ID (humanity), Secure Enclave (life), body photo correlation (identity), and video tracking (presence) — compose a single Proof Epoch signed on-device.</p>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-number">03</div>
+          <h3 class="wp-card-title" data-i18n="wp_s3_title">DePIN Model</h3>
+          <p class="wp-card-desc" data-i18n="wp_s3_desc">Unlike STEPN's reflexive loop, $EFFORT is backed by real enterprise demand: corporate wellness, insurance providers, and competition platforms pay for verified fitness data.</p>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-number">04</div>
+          <h3 class="wp-card-title" data-i18n="wp_s4_title">Anti-Cheat</h3>
+          <p class="wp-card-desc" data-i18n="wp_s4_desc">Hardware-signed biometrics from Apple Watch Secure Enclave make data spoofing computationally infeasible. Each workout generates a cryptographic proof verifiable on-chain.</p>
+        </div>
+      </div>
+
+      <div class="wp-cta-row">
+        <a href="proof-of-effort-whitepaper.pdf" class="btn btn-primary" data-i18n="wp_download">Download Full Whitepaper (PDF)</a>
+      </div>
+    </div>
   </section>
 
   <section id="tokenomics">
-    <!-- Content: Task 8 -->
+    <div class="container">
+      <div class="section-label" data-i18n="token_label">TOKEN ECONOMICS</div>
+      <h2 data-i18n="token_title">$EFFORT Token</h2>
+      <p class="section-subtitle" data-i18n="token_subtitle">1B total supply on Solana &mdash; enterprise demand drives deflationary mechanics</p>
+
+      <div class="token-grid">
+        <div class="token-bar-chart">
+          <div class="token-bar" style="--pct:40%; --bar-color: var(--accent1);">
+            <span class="token-bar-label" data-i18n="token_mining">Community Mining</span>
+            <span class="token-bar-value">40%</span>
+          </div>
+          <div class="token-bar" style="--pct:20%; --bar-color: var(--accent2);">
+            <span class="token-bar-label" data-i18n="token_treasury">Ecosystem & Treasury</span>
+            <span class="token-bar-value">20%</span>
+          </div>
+          <div class="token-bar" style="--pct:15%; --bar-color: var(--accent3);">
+            <span class="token-bar-label" data-i18n="token_team">Team & Operations</span>
+            <span class="token-bar-value">15%</span>
+          </div>
+          <div class="token-bar" style="--pct:10%; --bar-color: var(--accent4);">
+            <span class="token-bar-label" data-i18n="token_investors">Investors & Strategic</span>
+            <span class="token-bar-value">10%</span>
+          </div>
+          <div class="token-bar" style="--pct:10%; --bar-color: #8B5CF6;">
+            <span class="token-bar-label" data-i18n="token_foundation">Foundation & Partners</span>
+            <span class="token-bar-value">10%</span>
+          </div>
+          <div class="token-bar" style="--pct:5%; --bar-color: #06B6D4;">
+            <span class="token-bar-label" data-i18n="token_liquidity">Launch Liquidity</span>
+            <span class="token-bar-value">5%</span>
+          </div>
+        </div>
+
+        <div class="token-highlights">
+          <div class="token-highlight">
+            <span class="token-highlight-icon">&#9878;</span>
+            <div>
+              <h4 data-i18n="token_h1_title">Solana + World Chain</h4>
+              <p data-i18n="token_h1_desc">Sub-second finality, $0.00025 tx cost. World Chain for identity.</p>
+            </div>
+          </div>
+          <div class="token-highlight">
+            <span class="token-highlight-icon">&#128293;</span>
+            <div>
+              <h4 data-i18n="token_h2_title">Burn Mechanics</h4>
+              <p data-i18n="token_h2_desc">Enterprise API fees burn 20% of each transaction. Deflationary by design.</p>
+            </div>
+          </div>
+          <div class="token-highlight">
+            <span class="token-highlight-icon">&#128274;</span>
+            <div>
+              <h4 data-i18n="token_h3_title">Vesting Enforced On-Chain</h4>
+              <p data-i18n="token_h3_desc">Team tokens: 1-year cliff + 48-month vest. PDAs enforce transparency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-label" data-i18n="roadmap_label">ROADMAP</div>
+      <h2 data-i18n="roadmap_title">24-Month Plan</h2>
+      <div class="roadmap-timeline">
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <span class="roadmap-phase" data-i18n="rm_p0_phase">Phase 0 &mdash; Now</span>
+            <h4 data-i18n="rm_p0_title">Foundation</h4>
+            <p data-i18n="rm_p0_desc">Whitepaper, World Grant application, community launch</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <span class="roadmap-phase" data-i18n="rm_p1_phase">Phase 1-2 &mdash; Q2 2026</span>
+            <h4 data-i18n="rm_p1_title">MVP + World Build</h4>
+            <p data-i18n="rm_p1_desc">Apple Watch app, Secure Enclave integration, Mini App on World</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <span class="roadmap-phase" data-i18n="rm_p2_phase">Phase 3-4 &mdash; Q3 2026</span>
+            <h4 data-i18n="rm_p2_title">Season 0 Beta</h4>
+            <p data-i18n="rm_p2_desc">500-user closed beta, ambassador program, 20K+ waitlist</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <span class="roadmap-phase" data-i18n="rm_p3_phase">Phase 5-6 &mdash; Q4 2026</span>
+            <h4 data-i18n="rm_p3_title">Token Launch + Season 1</h4>
+            <p data-i18n="rm_p3_desc">$EFFORT live on Solana, LBP event, Tunéate Season 1 production</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <span class="roadmap-phase" data-i18n="rm_p4_phase">Phase 7-8 &mdash; 2027</span>
+            <h4 data-i18n="rm_p4_title">Enterprise & Global</h4>
+            <p data-i18n="rm_p4_desc">Insurance pilots, corporate wellness, 25+ global hubs, 500K+ users</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="cta">
-    <!-- Content: Task 9 -->
+    <div class="container">
+      <div class="cta-box">
+        <h2 data-i18n="cta_title">Join the Movement</h2>
+        <p data-i18n="cta_subtitle">Be among the first to verify real human effort on the blockchain.</p>
+        <div class="cta-buttons">
+          <a href="mailto:leonidas@neovita.pe" class="btn btn-primary" data-i18n="cta_email">Get in Touch</a>
+          <a href="#whitepaper" class="btn btn-outline" data-i18n="cta_whitepaper">Read Whitepaper</a>
+        </div>
+        <div class="cta-social">
+          <span class="cta-social-label" data-i18n="cta_follow">Follow us:</span>
+          <a href="https://x.com/ProofOfEffort" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://discord.gg/proofofeffort" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer>
-    <!-- Content: Task 10 -->
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo">PROOF OF EFFORT</span>
+          <p class="footer-tagline" data-i18n="footer_tagline">Hardware-attested fitness verification protocol</p>
+        </div>
+        <div class="footer-links">
+          <a href="#hero" data-i18n="footer_home">Home</a>
+          <a href="#whitepaper" data-i18n="footer_whitepaper">Whitepaper</a>
+          <a href="#tokenomics" data-i18n="footer_tokenomics">Tokenomics</a>
+          <a href="#podcast" data-i18n="footer_podcast">Podcast</a>
+          <a href="#cta" data-i18n="footer_contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 Neovita. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -1240,6 +2620,16 @@
         playBtn.setAttribute('aria-label', 'Play podcast');
       });
 
+      // Speed control
+      var speedBtn = document.getElementById('speed-btn');
+      var speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
+      var speedIndex = 0;
+      speedBtn.addEventListener('click', function() {
+        speedIndex = (speedIndex + 1) % speeds.length;
+        audio.playbackRate = speeds[speedIndex];
+        speedBtn.textContent = speeds[speedIndex] + 'x';
+      });
+
       audio.addEventListener('error', function() {
         player.style.display = 'none';
         fallback.style.display = 'block';
@@ -1253,15 +2643,16 @@
       var translations = {
         en: {
           nav_whitepaper: 'Whitepaper',
+          nav_tokenomics: 'Tokenomics',
           nav_podcast: 'Podcast',
           nav_contact: 'Contact',
           hero_tag: 'HARDWARE-ATTESTED PROTOCOL',
           hero_title_1: 'Proof of',
           hero_title_2: 'Effort',
-          hero_subtitle: 'World ID + Apple Watch biometrics for anti-cheat fitness verification at scale',
-          hero_cta_whitepaper: 'Read Whitepaper',
-          hero_cta_pdf: 'Download PDF',
-          hero_cta_listen: '\u{1F3A7} Listen',
+          hero_subtitle: 'Imagine a fitness competition with 1 million+ participants where no one can cheat \u2014 no cameras, no expensive TV sets, no referees. Just your Apple Watch and cryptographic proof.',
+          hero_cta_listen: '\u{1F3A7} Listen to the Project',
+          hero_cta_pdf: 'Download Whitepaper',
+          hero_cta_github: 'View on GitHub',
           hero_stat_watches: 'Apple Watches',
           hero_stat_worldid: 'World ID',
           hero_stat_market: 'Wellness Market',
@@ -1274,29 +2665,121 @@
           problem_sweat_value: '$0.02',
           problem_sweat_desc: 'per token \u2014 easily gamed',
           layers_title: 'Four Layers of Trust',
+          layers_subtitle: 'Cross-validated verification where no layer can be compromised without detection by the others',
           layer1_name: 'Proof of Humanity',
-          layer1_desc: 'World ID ZK verification',
+          layer1_desc: 'World ID ZK-proofs ensure each account maps to a unique human, eliminating Sybil attacks and bot farms',
           layer2_name: 'Proof of Life',
-          layer2_desc: 'Secure Enclave biometric attestation',
+          layer2_desc: 'Apple Watch sensors validate real-time physiological data (HR, HRV) from a biological body',
           layer3_name: 'Proof of Identity',
-          layer3_desc: 'Body photo weight/height correlation',
+          layer3_desc: 'Computer vision correlates silhouette and body proportions to confirm the registered user is exercising',
           layer4_name: 'Proof of Presence',
-          layer4_desc: 'Video tracking + wrist detection',
+          layer4_desc: 'Timestamp sync across Apple Watch, iPhone video, and backend prevents pre-recorded or injected data',
+          tech_label: 'TECHNICAL DEEP DIVE',
+          tech_title: 'Under the Hood',
+          tech_epoch_title: 'Proof Epochs',
+          tech_epoch_lead: 'The minimum unit of trust: a 256-byte data packet generated every 60 seconds during a workout.',
+          tech_epoch_s1_label: 'Secure Enclave',
+          tech_epoch_s1_desc: '\u2014 Private keys generated inside Apple Watch\u2019s isolated coprocessor. The key never leaves the hardware.',
+          tech_epoch_s2_label: 'ECDSA-P256',
+          tech_epoch_s2_desc: '\u2014 Each epoch is signed with ECDSA-P256. Backend verifies with the registered public key.',
+          tech_epoch_s3_label: '256-byte payload',
+          tech_epoch_s3_desc: '\u2014 Biometric hash, accelerometer FFT vector, geolocation, timestamp, monotonic sequence number (replay-attack proof).',
+          tech_ai_title: 'On-Device AI',
+          tech_ai_lead: 'Privacy-first edge computing. All heavy processing runs on the user\u2019s device.',
+          tech_ai_s1_label: 'Gait Analysis (ResNet)',
+          tech_ai_s1_desc: '\u2014 Neural network identifies movement fingerprint via 100Hz accelerometer data.',
+          tech_ai_s2_label: 'YOLO-World + DeepHeightWeight',
+          tech_ai_s2_desc: '\u2014 iPhone neural engine runs real-time body estimation: height \u00b13cm, weight \u00b12kg.',
+          tech_ai_s3_label: 'HR-Motion Correlation',
+          tech_ai_s3_desc: '\u2014 Validates that accelerometer intensity matches heart rate response, detecting mechanical shakers.',
+          tech_chain_title: 'Dual-Chain Architecture',
+          tech_chain_lead: 'Optimized for cost, speed, and identity integrity.',
+          tech_chain_s1_desc: '\u2014 Sub-second finality, $0.00025/tx. SPL token ($EFFORT) reward distribution layer.',
+          tech_chain_s2_desc: '\u2014 Identity layer preventing multi-account operation by the same person.',
+          tech_chain_s3_label: 'Deflationary Burns',
+          tech_chain_s3_desc: '\u2014 Enterprises (insurers, pharma) buy verified data access, burning tokens per query.',
+          tech_privacy_title: 'Privacy & Compliance',
+          tech_privacy_lead: 'GDPR & HIPAA compliant by design. No raw biometric data stored on servers.',
+          tech_privacy_s1_desc: '\u2014 Data at rest encryption. Only hashes and attestation certificates stored server-side.',
+          tech_privacy_s2_desc: '\u2014 All data in transit encrypted with latest transport security standard.',
+          tech_privacy_s3_label: 'Zero-Knowledge',
+          tech_privacy_s3_desc: '\u2014 World ID proves humanity without revealing personal identity. Full privacy preservation.',
           podcast_title: 'Listen to the Summary',
           podcast_credit: 'Powered by NotebookLM',
-          podcast_coming_soon: 'Podcast coming soon'
+          podcast_coming_soon: 'Podcast coming soon',
+          video_label: 'VISUAL EXPLAINER',
+          video_title: 'Watch the Explainer',
+          video_subtitle: 'A visual walkthrough of the Proof of Effort protocol',
+          video_fallback: 'Your browser does not support video playback.',
+          wp_label: 'TECHNICAL WHITEPAPER',
+          wp_title: 'Protocol Overview',
+          wp_subtitle: 'A deep dive into the architecture behind Proof of Effort',
+          wp_s1_title: 'The Problem',
+          wp_s1_desc: 'Move-to-earn collapsed because of Sybil attacks, GPS spoofing, and Ponzi tokenomics. Beast Games spent $100M+ on physical verification. There\u2019s no scalable anti-cheat for fitness.',
+          wp_s2_title: 'Architecture',
+          wp_s2_desc: 'Four cryptographic layers \u2014 World ID (humanity), Secure Enclave (life), body photo correlation (identity), and video tracking (presence) \u2014 compose a single Proof Epoch signed on-device.',
+          wp_s3_title: 'DePIN Model',
+          wp_s3_desc: 'Unlike STEPN\u2019s reflexive loop, $EFFORT is backed by real enterprise demand: corporate wellness, insurance providers, and competition platforms pay for verified fitness data.',
+          wp_s4_title: 'Anti-Cheat',
+          wp_s4_desc: 'Hardware-signed biometrics from Apple Watch Secure Enclave make data spoofing computationally infeasible. Each workout generates a cryptographic proof verifiable on-chain.',
+          wp_download: 'Download Full Whitepaper (PDF)',
+          token_label: 'TOKEN ECONOMICS',
+          token_title: '$EFFORT Token',
+          token_subtitle: '1B total supply on Solana \u2014 enterprise demand drives deflationary mechanics',
+          token_mining: 'Community Mining',
+          token_treasury: 'Ecosystem & Treasury',
+          token_team: 'Team & Operations',
+          token_investors: 'Investors & Strategic',
+          token_foundation: 'Foundation & Partners',
+          token_liquidity: 'Launch Liquidity',
+          token_h1_title: 'Solana + World Chain',
+          token_h1_desc: 'Sub-second finality, $0.00025 tx cost. World Chain for identity.',
+          token_h2_title: 'Burn Mechanics',
+          token_h2_desc: 'Enterprise API fees burn 20% of each transaction. Deflationary by design.',
+          token_h3_title: 'Vesting Enforced On-Chain',
+          token_h3_desc: 'Team tokens: 1-year cliff + 48-month vest. PDAs enforce transparency.',
+          roadmap_label: 'ROADMAP',
+          roadmap_title: '24-Month Plan',
+          rm_p0_phase: 'Phase 0 \u2014 Now',
+          rm_p0_title: 'Foundation',
+          rm_p0_desc: 'Whitepaper, World Grant application, community launch',
+          rm_p1_phase: 'Phase 1-2 \u2014 Q2 2026',
+          rm_p1_title: 'MVP + World Build',
+          rm_p1_desc: 'Apple Watch app, Secure Enclave integration, Mini App on World',
+          rm_p2_phase: 'Phase 3-4 \u2014 Q3 2026',
+          rm_p2_title: 'Season 0 Beta',
+          rm_p2_desc: '500-user closed beta, ambassador program, 20K+ waitlist',
+          rm_p3_phase: 'Phase 5-6 \u2014 Q4 2026',
+          rm_p3_title: 'Token Launch + Season 1',
+          rm_p3_desc: '$EFFORT live on Solana, LBP event, Tun\u00e9ate Season 1 production',
+          rm_p4_phase: 'Phase 7-8 \u2014 2027',
+          rm_p4_title: 'Enterprise & Global',
+          rm_p4_desc: 'Insurance pilots, corporate wellness, 25+ global hubs, 500K+ users',
+          cta_title: 'Join the Movement',
+          cta_subtitle: 'Be among the first to verify real human effort on the blockchain.',
+          cta_email: 'Get in Touch',
+          cta_whitepaper: 'Read Whitepaper',
+          cta_follow: 'Follow us:',
+          footer_tagline: 'Hardware-attested fitness verification protocol',
+          footer_home: 'Home',
+          footer_whitepaper: 'Whitepaper',
+          footer_tokenomics: 'Tokenomics',
+          footer_podcast: 'Podcast',
+          footer_contact: 'Contact',
+          footer_rights: 'All rights reserved.'
         },
         es: {
           nav_whitepaper: 'Whitepaper',
+          nav_tokenomics: 'Tokenomics',
           nav_podcast: 'Podcast',
           nav_contact: 'Contacto',
           hero_tag: 'PROTOCOLO ATESTADO POR HARDWARE',
           hero_title_1: 'Prueba de',
           hero_title_2: 'Esfuerzo',
-          hero_subtitle: 'World ID + biom\u00e9tricos de Apple Watch para verificaci\u00f3n anti-trampa de fitness a escala',
-          hero_cta_whitepaper: 'Leer Whitepaper',
-          hero_cta_pdf: 'Descargar PDF',
-          hero_cta_listen: '\u{1F3A7} Escuchar',
+          hero_subtitle: 'Imagina un concurso de fitness con m\u00e1s de 1 mill\u00f3n de participantes donde nadie pueda hacer trampa \u2014 sin c\u00e1maras, sin costosos sets de TV, sin \u00e1rbitros. Solo tu Apple Watch y prueba criptogr\u00e1fica.',
+          hero_cta_listen: '\u{1F3A7} Escucha el Proyecto',
+          hero_cta_pdf: 'Descargar Whitepaper',
+          hero_cta_github: 'Ver en GitHub',
           hero_stat_watches: 'Apple Watches',
           hero_stat_worldid: 'World ID',
           hero_stat_market: 'Mercado Wellness',
@@ -1309,17 +2792,108 @@
           problem_sweat_value: '$0.02',
           problem_sweat_desc: 'por token \u2014 f\u00e1cil de hackear',
           layers_title: 'Cuatro Capas de Confianza',
+          layers_subtitle: 'Verificaci\u00f3n cruzada donde ninguna capa puede ser comprometida sin ser detectada por las otras',
           layer1_name: 'Prueba de Humanidad',
-          layer1_desc: 'Verificaci\u00f3n ZK con World ID',
+          layer1_desc: 'ZK-proofs de World ID aseguran que cada cuenta corresponde a un humano \u00fanico, eliminando ataques Sybil y granjas de bots',
           layer2_name: 'Prueba de Vida',
-          layer2_desc: 'Atestaci\u00f3n biom\u00e9trica del Secure Enclave',
+          layer2_desc: 'Sensores de Apple Watch validan datos fisiol\u00f3gicos en tiempo real (HR, HRV) de un cuerpo biol\u00f3gico',
           layer3_name: 'Prueba de Identidad',
-          layer3_desc: 'Correlaci\u00f3n de foto corporal peso/altura',
+          layer3_desc: 'Visi\u00f3n por computadora correlaciona silueta y proporciones f\u00edsicas para confirmar que el usuario registrado es quien ejercita',
           layer4_name: 'Prueba de Presencia',
           podcast_title: 'Escucha el Resumen',
           podcast_credit: 'Desarrollado con NotebookLM',
           podcast_coming_soon: 'Podcast pr\u00f3ximamente',
-          layer4_desc: 'Seguimiento de video + detecci\u00f3n de mu\u00f1eca'
+          video_label: 'EXPLICADOR VISUAL',
+          video_title: 'Mira el Explicador',
+          video_subtitle: 'Un recorrido visual del protocolo Prueba de Esfuerzo',
+          video_fallback: 'Tu navegador no soporta la reproducci\u00f3n de video.',
+          layer4_desc: 'Sincronizaci\u00f3n de timestamps entre Apple Watch, video de iPhone y backend previene datos pre-grabados o inyectados',
+          tech_label: 'PROFUNDIDAD T\u00c9CNICA',
+          tech_title: 'Bajo el Cap\u00f3',
+          tech_epoch_title: 'Proof Epochs',
+          tech_epoch_lead: 'La unidad m\u00ednima de confianza: un paquete de 256 bytes generado cada 60 segundos durante el entrenamiento.',
+          tech_epoch_s1_label: 'Secure Enclave',
+          tech_epoch_s1_desc: '\u2014 Claves privadas generadas dentro del coprocesador aislado del Apple Watch. La clave nunca sale del hardware.',
+          tech_epoch_s2_label: 'ECDSA-P256',
+          tech_epoch_s2_desc: '\u2014 Cada epoch se firma con ECDSA-P256. El backend verifica con la clave p\u00fablica registrada.',
+          tech_epoch_s3_label: 'Payload de 256 bytes',
+          tech_epoch_s3_desc: '\u2014 Hash biom\u00e9trico, vector FFT del aceler\u00f3metro, geolocalizaci\u00f3n, timestamp, n\u00famero de secuencia monot\u00f3nico (anti-replay).',
+          tech_ai_title: 'IA On-Device',
+          tech_ai_lead: 'Privacidad primero: edge computing. Todo el procesamiento pesado ocurre en el dispositivo del usuario.',
+          tech_ai_s1_label: 'An\u00e1lisis de Marcha (ResNet)',
+          tech_ai_s1_desc: '\u2014 Red neuronal identifica la huella digital del movimiento v\u00eda aceler\u00f3metro a 100Hz.',
+          tech_ai_s2_label: 'YOLO-World + DeepHeightWeight',
+          tech_ai_s2_desc: '\u2014 Motor neuronal del iPhone estima altura \u00b13cm, peso \u00b12kg en tiempo real.',
+          tech_ai_s3_label: 'Correlaci\u00f3n HR-Movimiento',
+          tech_ai_s3_desc: '\u2014 Valida que la intensidad del aceler\u00f3metro coincida con la respuesta card\u00edaca, detectando agitadores mec\u00e1nicos.',
+          tech_chain_title: 'Arquitectura Dual-Chain',
+          tech_chain_lead: 'Optimizada para costo, velocidad e integridad de identidad.',
+          tech_chain_s1_desc: '\u2014 Finalidad sub-segundo, $0.00025/tx. Token SPL ($EFFORT) para distribuci\u00f3n de recompensas.',
+          tech_chain_s2_desc: '\u2014 Capa de identidad que previene que una persona opere m\u00faltiples cuentas.',
+          tech_chain_s3_label: 'Quema Deflacionaria',
+          tech_chain_s3_desc: '\u2014 Empresas (aseguradoras, farma) compran acceso a datos verificados, quemando tokens por consulta.',
+          tech_privacy_title: 'Privacidad y Cumplimiento',
+          tech_privacy_lead: 'Cumple GDPR y HIPAA por dise\u00f1o. Ning\u00fan dato biom\u00e9trico crudo se almacena en servidores.',
+          tech_privacy_s1_desc: '\u2014 Cifrado de datos en reposo. Solo hashes y certificados de atestaci\u00f3n en el servidor.',
+          tech_privacy_s2_desc: '\u2014 Todo dato en tr\u00e1nsito cifrado con el est\u00e1ndar de seguridad de transporte m\u00e1s reciente.',
+          tech_privacy_s3_label: 'Zero-Knowledge',
+          tech_privacy_s3_desc: '\u2014 World ID demuestra humanidad sin revelar identidad personal. Preservaci\u00f3n total de privacidad.',
+          wp_label: 'WHITEPAPER T\u00c9CNICO',
+          wp_title: 'Resumen del Protocolo',
+          wp_subtitle: 'Un an\u00e1lisis profundo de la arquitectura detr\u00e1s de Prueba de Esfuerzo',
+          wp_s1_title: 'El Problema',
+          wp_s1_desc: 'Move-to-earn colaps\u00f3 por ataques Sybil, suplantaci\u00f3n de GPS y tokon\u00f3mica Ponzi. Beast Games gast\u00f3 $100M+ en verificaci\u00f3n f\u00edsica. No existe anti-trampa escalable para fitness.',
+          wp_s2_title: 'Arquitectura',
+          wp_s2_desc: 'Cuatro capas criptogr\u00e1ficas \u2014 World ID (humanidad), Secure Enclave (vida), correlaci\u00f3n de foto corporal (identidad) y seguimiento de video (presencia) \u2014 componen un solo Proof Epoch firmado en el dispositivo.',
+          wp_s3_title: 'Modelo DePIN',
+          wp_s3_desc: 'A diferencia del loop reflexivo de STEPN, $EFFORT est\u00e1 respaldado por demanda empresarial real: bienestar corporativo, aseguradoras y plataformas de competencia pagan por datos de fitness verificados.',
+          wp_s4_title: 'Anti-Trampa',
+          wp_s4_desc: 'Biom\u00e9tricos firmados por hardware del Secure Enclave del Apple Watch hacen que la suplantaci\u00f3n de datos sea computacionalmente inviable. Cada sesi\u00f3n genera una prueba criptogr\u00e1fica verificable on-chain.',
+          wp_download: 'Descargar Whitepaper Completo (PDF)',
+          token_label: 'ECONOM\u00cdA DE TOKENS',
+          token_title: 'Token $EFFORT',
+          token_subtitle: '1B de suministro total en Solana \u2014 la demanda empresarial impulsa mec\u00e1nicas deflacionarias',
+          token_mining: 'Miner\u00eda Comunitaria',
+          token_treasury: 'Ecosistema y Tesorer\u00eda',
+          token_team: 'Equipo y Operaciones',
+          token_investors: 'Inversores y Estrat\u00e9gicos',
+          token_foundation: 'Fundaci\u00f3n y Socios',
+          token_liquidity: 'Liquidez de Lanzamiento',
+          token_h1_title: 'Solana + World Chain',
+          token_h1_desc: 'Finalidad sub-segundo, $0.00025 costo por tx. World Chain para identidad.',
+          token_h2_title: 'Mec\u00e1nicas de Quema',
+          token_h2_desc: 'Las tarifas API empresariales queman 20% de cada transacci\u00f3n. Deflacionario por dise\u00f1o.',
+          token_h3_title: 'Vesting On-Chain',
+          token_h3_desc: 'Tokens del equipo: 1 a\u00f1o cliff + 48 meses vest. PDAs garantizan transparencia.',
+          roadmap_label: 'HOJA DE RUTA',
+          roadmap_title: 'Plan de 24 Meses',
+          rm_p0_phase: 'Fase 0 \u2014 Ahora',
+          rm_p0_title: 'Fundaci\u00f3n',
+          rm_p0_desc: 'Whitepaper, aplicaci\u00f3n a World Grant, lanzamiento de comunidad',
+          rm_p1_phase: 'Fase 1-2 \u2014 Q2 2026',
+          rm_p1_title: 'MVP + World Build',
+          rm_p1_desc: 'App Apple Watch, integraci\u00f3n Secure Enclave, Mini App en World',
+          rm_p2_phase: 'Fase 3-4 \u2014 Q3 2026',
+          rm_p2_title: 'Temporada 0 Beta',
+          rm_p2_desc: 'Beta cerrada con 500 usuarios, programa de embajadores, 20K+ lista de espera',
+          rm_p3_phase: 'Fase 5-6 \u2014 Q4 2026',
+          rm_p3_title: 'Lanzamiento Token + Temporada 1',
+          rm_p3_desc: '$EFFORT en vivo en Solana, evento LBP, producci\u00f3n Tun\u00e9ate Temporada 1',
+          rm_p4_phase: 'Fase 7-8 \u2014 2027',
+          rm_p4_title: 'Empresarial y Global',
+          rm_p4_desc: 'Pilotos con aseguradoras, bienestar corporativo, 25+ hubs globales, 500K+ usuarios',
+          cta_title: '\u00danete al Movimiento',
+          cta_subtitle: 'S\u00e9 de los primeros en verificar esfuerzo humano real en el blockchain.',
+          cta_email: 'Cont\u00e1ctanos',
+          cta_whitepaper: 'Leer Whitepaper',
+          cta_follow: 'S\u00edguenos:',
+          footer_tagline: 'Protocolo de verificaci\u00f3n de fitness atestado por hardware',
+          footer_home: 'Inicio',
+          footer_whitepaper: 'Whitepaper',
+          footer_tokenomics: 'Tokenomics',
+          footer_podcast: 'Podcast',
+          footer_contact: 'Contacto',
+          footer_rights: 'Todos los derechos reservados.'
         }
       };
 
