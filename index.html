@@ -582,6 +582,149 @@
     }
 
     /* ========================================
+       Problem Section
+       ======================================== */
+
+    #problem .container {
+      text-align: center;
+    }
+
+    .problem-headline {
+      margin-bottom: 3rem;
+    }
+
+    .problem-stats {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .stat-card {
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      flex: 1;
+      max-width: 280px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-card--red { border-left: 3px solid var(--accent4); }
+    .stat-card--orange { border-left: 3px solid var(--accent2); }
+    .stat-card--gold { border-left: 3px solid var(--accent1); }
+
+    .stat-card-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-card-desc {
+      font-size: 0.85rem;
+      color: var(--text2);
+    }
+
+    @media (max-width: 768px) {
+      .problem-stats {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-card {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    /* ========================================
+       Layers Section
+       ======================================== */
+
+    #layers .container {
+      text-align: center;
+    }
+
+    #layers h2 {
+      margin-bottom: 2.5rem;
+    }
+
+    .layers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .layer-card {
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .layer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .layer-card--humanity::before {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    }
+
+    .layer-card--life::before {
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+    }
+
+    .layer-card--identity::before {
+      background: linear-gradient(90deg, var(--accent3), var(--accent4));
+    }
+
+    .layer-card--presence::before {
+      background: linear-gradient(90deg, var(--accent4), var(--accent1));
+    }
+
+    .layer-card-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .layer-card-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .layer-card-desc {
+      font-size: 0.9rem;
+      color: var(--text2);
+    }
+
+    @media (max-width: 768px) {
+      .layers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========================================
        Reduced Motion
        ======================================== */
 
@@ -687,11 +830,57 @@
   </section>
 
   <section id="problem">
-    <!-- Content: Task 4 -->
+    <div class="container">
+      <h2 class="problem-headline">
+        <span data-i18n="problem_line1">Move-to-earn is dead.</span><br>
+        <span class="gradient-text" data-i18n="problem_line2">We're building what comes next.</span>
+      </h2>
+      <div class="problem-stats">
+        <div class="stat-card stat-card--red">
+          <span class="stat-card-label">STEPN</span>
+          <span class="stat-card-value" data-i18n="problem_stepn_value">-98%</span>
+          <span class="stat-card-desc" data-i18n="problem_stepn_desc">token price from ATH</span>
+        </div>
+        <div class="stat-card stat-card--orange">
+          <span class="stat-card-label">Beast Games</span>
+          <span class="stat-card-value" data-i18n="problem_beast_value">$100M+</span>
+          <span class="stat-card-desc" data-i18n="problem_beast_desc">spent, no verification layer</span>
+        </div>
+        <div class="stat-card stat-card--gold">
+          <span class="stat-card-label">Sweatcoin</span>
+          <span class="stat-card-value" data-i18n="problem_sweat_value">$0.02</span>
+          <span class="stat-card-desc" data-i18n="problem_sweat_desc">per token — easily gamed</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="layers">
-    <!-- Content: Task 5 -->
+    <div class="container">
+      <h2 data-i18n="layers_title">Four Layers of Trust</h2>
+      <div class="layers-grid">
+        <div class="layer-card layer-card--humanity">
+          <span class="layer-card-icon">&#127760;</span>
+          <h3 class="layer-card-name" data-i18n="layer1_name">Proof of Humanity</h3>
+          <p class="layer-card-desc" data-i18n="layer1_desc">World ID ZK verification</p>
+        </div>
+        <div class="layer-card layer-card--life">
+          <span class="layer-card-icon">&#8986;</span>
+          <h3 class="layer-card-name" data-i18n="layer2_name">Proof of Life</h3>
+          <p class="layer-card-desc" data-i18n="layer2_desc">Secure Enclave biometric attestation</p>
+        </div>
+        <div class="layer-card layer-card--identity">
+          <span class="layer-card-icon">&#128248;</span>
+          <h3 class="layer-card-name" data-i18n="layer3_name">Proof of Identity</h3>
+          <p class="layer-card-desc" data-i18n="layer3_desc">Body photo weight/height correlation</p>
+        </div>
+        <div class="layer-card layer-card--presence">
+          <span class="layer-card-icon">&#127909;</span>
+          <h3 class="layer-card-name" data-i18n="layer4_name">Proof of Presence</h3>
+          <p class="layer-card-desc" data-i18n="layer4_desc">Video tracking + wrist detection</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="podcast">
@@ -782,7 +971,24 @@
           hero_cta_listen: '\u{1F3A7} Listen',
           hero_stat_watches: 'Apple Watches',
           hero_stat_worldid: 'World ID',
-          hero_stat_market: 'Wellness Market'
+          hero_stat_market: 'Wellness Market',
+          problem_line1: 'Move-to-earn is dead.',
+          problem_line2: "We're building what comes next.",
+          problem_stepn_value: '-98%',
+          problem_stepn_desc: 'token price from ATH',
+          problem_beast_value: '$100M+',
+          problem_beast_desc: 'spent, no verification layer',
+          problem_sweat_value: '$0.02',
+          problem_sweat_desc: 'per token \u2014 easily gamed',
+          layers_title: 'Four Layers of Trust',
+          layer1_name: 'Proof of Humanity',
+          layer1_desc: 'World ID ZK verification',
+          layer2_name: 'Proof of Life',
+          layer2_desc: 'Secure Enclave biometric attestation',
+          layer3_name: 'Proof of Identity',
+          layer3_desc: 'Body photo weight/height correlation',
+          layer4_name: 'Proof of Presence',
+          layer4_desc: 'Video tracking + wrist detection'
         },
         es: {
           nav_whitepaper: 'Whitepaper',
@@ -797,7 +1003,24 @@
           hero_cta_listen: '\u{1F3A7} Escuchar',
           hero_stat_watches: 'Apple Watches',
           hero_stat_worldid: 'World ID',
-          hero_stat_market: 'Mercado Wellness'
+          hero_stat_market: 'Mercado Wellness',
+          problem_line1: 'Move-to-earn est\u00e1 muerto.',
+          problem_line2: 'Estamos construyendo lo que sigue.',
+          problem_stepn_value: '-98%',
+          problem_stepn_desc: 'precio del token desde ATH',
+          problem_beast_value: '$100M+',
+          problem_beast_desc: 'gastados, sin capa de verificaci\u00f3n',
+          problem_sweat_value: '$0.02',
+          problem_sweat_desc: 'por token \u2014 f\u00e1cil de hackear',
+          layers_title: 'Cuatro Capas de Confianza',
+          layer1_name: 'Prueba de Humanidad',
+          layer1_desc: 'Verificaci\u00f3n ZK con World ID',
+          layer2_name: 'Prueba de Vida',
+          layer2_desc: 'Atestaci\u00f3n biom\u00e9trica del Secure Enclave',
+          layer3_name: 'Prueba de Identidad',
+          layer3_desc: 'Correlaci\u00f3n de foto corporal peso/altura',
+          layer4_name: 'Prueba de Presencia',
+          layer4_desc: 'Seguimiento de video + detecci\u00f3n de mu\u00f1eca'
         }
       };
 
